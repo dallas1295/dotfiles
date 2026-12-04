@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync sway focused border to noctalia mode (polling loop)
+
+[Service]
+ExecStart=/home/dallas/.config/noctalia/sway-border.sh --watch
+
+[Install]
+WantedBy=login.target
