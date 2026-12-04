@@ -12,6 +12,10 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
+    "ef-themes": {
+      "rev": "f8f3c4df0526e5f0f1b17edb624e39fca648e48a",
+      "src": "https://github.com/oonamo/ef-themes.nvim"
+    },
     "fzf-lua": {
       "rev": "6ab6a29d56888dcf66edfeb082ad4a46e7f075bb",
       "src": "https://github.com/ibhagwan/fzf-lua"

@@ -3,52 +3,37 @@ set $mod Mod4
 set $terminal foot
 set $editor emacs
 set $fileManager thunar
-set $menu rofi -show drun
+# set $menu rofi -show drun
+set $menu noctalia msg panel-toggle launcher
 set $browser librewolf
 
 set $lock swaylock -f
-
-# bar {
-#     position bottom
-#     height 23
-#     font pango: Iosevka Nerd Font 9.5
-#     status_command ~/.config/sway/swaybar.sh
-#     colors {
-#         background #000000
-#         statusline #E4E4E4
-#         separator #454545
-#         #                   border  bg      text
-#         focused_workspace   #000000 #000000 #FFDD33
-#         active_workspace    #000000 #000000 #E4E4E4
-#         inactive_workspace  #000000 #000000 #686868
-#         urgent_workspace    #000000 #000000 #F43841
-#     }
-# }
 
 exec autotiling
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 # exec flatpak run com.surfshark.Surfshark
 # exec mullvad-vpn
-exec blueman-applet
+# exec blueman-applet
 exec syncthing
-exec swaync
-exec lxqt-policykit-agent
-exec waybar
+# exec swaync
+# exec lxqt-policykit-agent
+# exec waybar
+exec noctalia
 exec keepassxc
 exec_always --no-startup-id "pkill -x kanshi; kanshi"
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec $editor
 
-exec_always pkill -x swayidle; swayidle -w \
-    timeout 540 'brightnessctl -q -s set 10%' \
-    timeout 600 '$lock' \
-    timeout 1000 'swaymsg output "*" power off' \
-    resume 'swaymsg output "*" power on && brightnessctl -q -s set 70%; pgrep -x kanshi >/dev/null && { pkill -x kanshi; kanshi >/dev/null 2>&1 & }' \
-    before-sleep '$lock'
+# exec_always pkill -x swayidle; swayidle -w \
+#     timeout 540 'brightnessctl -q -s set 10%' \
+#     timeout 600 '$lock' \
+#     timeout 1000 'swaymsg output "*" power off' \
+#     resume 'swaymsg output "*" power on && brightnessctl -q -s set 70%; pgrep -x kanshi >/dev/null && { pkill -x kanshi; kanshi >/dev/null 2>&1 & }' \
+#     before-sleep '$lock'
 
 # output HDMI-A-1 bg ~/dotfiles/sway/.config/sway/bwsquiggly.png fill
-output eDP-1 bg ~/dotfiles/sway/.config/sway/bwsquiggly.png fill
+# output eDP-1 bg ~/dotfiles/sway/.config/sway/dotadam.jpg fill
 # output eDP-1 mode 2880x1800@120Hz scale 1.5 position 0 0
 
 
@@ -59,7 +44,7 @@ gaps inner 5
 gaps outer 3
 smart_borders off
 
-client.focused              #e1e1e1 #000000 #e1e1e1 #e1e1e1   #e1e1e1
+client.focused #4f4073 #000000 #d369af #4f4073 #d369af
 client.focused_inactive     #333333 #333333 #e1e1e1 #333333   #333333
 client.unfocused            #333333 #333333 #e1e1e1 #333333   #333333
 client.urgent               #333333 #333333 #e1e1e1 #333333   #333333
@@ -103,7 +88,8 @@ bindsym $mod+e exec $fileManager
 bindsym $mod+Shift+v floating toggle
 bindsym $mod+Shift+Tab focus mode_toggle
 bindsym $mod+space exec $menu
-bindsym $mod+Shift+space exec rofi -show run
+# bindsym $mod+Shift+space exec rofi -show run
+bindsym $mod+Shift+space exec noctalia msg panel-toggle launcher
 bindsym $mod+Shift+n exec swaync-client -t -sw
 bindsym $mod+m exec firefox --new-window localhost:7337
 bindsym $mod+alt+p exec ~/dotfiles/scripts/tlp-change
@@ -115,8 +101,10 @@ bindsym $mod+shift+m exec ~/.config/sway/toggle-edp1.sh
 
 bindsym $mod+Shift+c exec "cliphist list | rofi -dmenu | cliphist decode | wl-copy"
 
-bindsym $mod+Shift+p exec rofi -show power-menu -modi power-menu:/home/dallas/thirdparty/data/rofi-power-menu/rofi-power-menu
-bindsym $mod+alt+L exec $lock
+# bindsym $mod+Shift+p exec rofi -show power-menu -modi power-menu:/home/dallas/thirdparty/data/rofi-power-menu/rofi-power-menu
+bindsym $mod+Shift+p exec noctalia msg panel-toggle session
+# bindsym $mod+alt+L exec $lock
+bindsym $mod+alt+L exec noctalia msg session lock
 
 bindsym $mod+Shift+s exec grim -w "$(swaymsg -t get_tree | jq -j '.. | select(.focused?) .rect | "\(.x),\(.y) \(.width)x\(.height)"')" "$HOME/Pictures/window-$(date +%Y%m%d-%H%M%S).png"
 bindsym $mod+s exec grim -g "$(slurp)" "$HOME/Pictures/region-$(date +%Y%m%d-%H%M%S).png"
@@ -204,11 +192,7 @@ for_window [app_id="^firefox$"] move to workspace 2, focus
 for_window [app_id="^librewolf$"] move to workspace 2, focus
 for_window [app_id="^brave-browser$"] move to workspace 2
 for_window [app_id="^org.mozilla.Thunderbird$"] move to workspace 2
-for_window [title="^Grayjay$"] \
-floating enable, \
-resize set 1300 900, \
-move position 249 101, \
-move to workspace 2, \
+for_window [title="^Grayjay$"] move to workspace 2,
 
 for_window [title="^Picture-in-Picture$"] \
     urgent disable, \
@@ -226,9 +210,10 @@ for_window [class="^thunar$"] floating enable
 for_window [app_id="^foot$"] move to scratchpad, floating enable, resize set 1280 768
 for_window [app_id="^emacs$"] move to workspace 1, focus
 
-for_window [class="^steam$"] move to workspace 3
+for_window [class="^steam$"] move to workspace 3, no focus
 for_window [class="^steam$"] [title="^Friends List"] \
   floating enable, \
+  no focus, \
   move to workspace 3, \
   resize set 650 860, \
   move position 761 101,

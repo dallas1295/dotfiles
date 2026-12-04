@@ -19,6 +19,7 @@
 
 ;; Sane defaults (for me)
 (setq inhibit-splash-screen t)
+(setq custom-safe-themes t)
 (setq-default tab-width 4)
 (setq-default standard-indent 2)
 (setq-default indent-tabs-mode nil)
@@ -339,6 +340,8 @@
   :ensure t
   :config
   ;; Keep the toggle window neatly at the bottom using your display rules
+  (setq vterm-toggle-project-root t)
+  (setq vterm-toggle-scope 'project)
   (setq vterm-toggle-fullscreen-p nil)
   (display-line-numbers-mode -1)
   (add-to-list 'display-buffer-alist
@@ -498,3 +501,9 @@
 (use-package odin-mode
   :ensure (:host github :repo "mattt-b/odin-mode")
   :mode ("\\.odin\\'" . odin-mode))
+
+(use-package auto-dark
+  :ensure t
+  :init (auto-dark-mode)
+  :custom
+  (auto-dark-themes '((ef-winter) (ef-summer))))
