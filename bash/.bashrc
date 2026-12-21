@@ -24,9 +24,9 @@ export EDITOR="nvim"
 alias gg='gitu'
 alias svim='sudo -E nvim'
 alias spark='~/dotfiles/scripts/spark'
-alias llm='sudo systemctl restart llama-cpp'
+alias llm='sudo systemctl restart llama'
 
-alias pacman='sudo pacman'
+alias pacman='yay'
 
 # alias poweroff='loginctl poweroff'
 # alias reboot='loginctl reboot'
@@ -44,6 +44,8 @@ alias ls='lsd -A --color=auto'
 alias ll='lsd -lhA --color=auto'
 alias hl='rg --passthru'
 
+
+source "$HOME/.config/fzf/themes/noctalia.sh"
 export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git --type f'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
@@ -58,3 +60,4 @@ source -- ~/thirdparty/bin/share/blesh/ble.sh
 
 # Pi
 export PATH="/home/dallas/.pi/agent/bin:$PATH"
+export QT_QPA_PLATFORMTHEME=qt6ct

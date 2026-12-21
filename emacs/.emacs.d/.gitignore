@@ -1,0 +1,8 @@
+# Ignore everything in this directory by default
+*
+*/
+
+# Keep only the portable Emacs entrypoints
+!.gitignore
+!init.el
+!early-init.el

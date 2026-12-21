@@ -7,42 +7,7 @@ add({
 	{ src = "https://github.com/blazkowolf/gruber-darker.nvim" },
 })
 
-add({
-	{ src = "https://github.com/oonamo/ef-themes.nvim", name = "ef-themes" },
-})
-require("ef-themes").setup({
-	light = "ef-summer", -- Ef-theme to select for light backgrounds
-	dark = "ef-winter", -- Ef-theme to select for dark backgrounds
-	transparent = false,
-	styles = {
-		-- Set specific styles for specific highlight groups
-		-- Can be any valid attr-list value. See `:h nvim_set_hl`
-		comments = { italic = true },
-		keywords = { bold = true },
-		functions = {},
-		variables = {},
-		classes = { bold = true },
-		types = { bold = true },
-
-		diagnostic = "default", -- Can be "full"
-		pickers = "default", -- Can be "borderless"
-	},
-
-	modules = {
-		blink = true,
-		fzf = false,
-		mini = true,
-		semantic_tokens = true,
-		snacks = false,
-		treesitter = true,
-	},
-})
-
-vim.cmd.colorscheme("ef-theme") -- To use the default colorscheme defined above
--- Or choose a specific theme
--- vim.cmd.colorscheme("ef-dream")
-
-vim.cmd.colorscheme("ef-theme")
+vim.cmd.colorscheme("gruber-darker")
 
 -- Better highlights
 add({

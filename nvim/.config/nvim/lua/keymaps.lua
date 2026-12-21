@@ -4,6 +4,9 @@ local keymap = vim.keymap -- for conciseness
 
 ------------------ General Keymaps -------------------
 
+-- nob
+keymap.set("n", "<leader>gn", "<cmd>! ./nob<CR>")
+
 -- plugin
 local function pack_clean()
 	local active_plugins = {}
@@ -35,7 +38,7 @@ keymap.set("n", "<leader>ll", function()
 end)
 
 -- exit insert mode
--- keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode" })
+keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode" })
 
 -- -- pane navigation
 keymap.set({ "n", "t" }, "<M-j>", ":wincmd j<CR>")

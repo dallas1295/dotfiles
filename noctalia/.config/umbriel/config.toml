@@ -136,6 +136,7 @@ button_position = "right" # or "left"
 [input.keyboard]
 numlock_toggle = true
 options = "ctrl:nocaps"
+# options = "caps:escape"
 repeat_delay = 300
 repeat_rate = 50
 
@@ -168,18 +169,23 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 
 "Mod+Return" = { action = "spawn emacs", repeat = false }
 "Mod+T" = { action = "spawn foot", repeat = false }
-"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+0" = { action = "spawn ~/.config/noctalia/mode-cycle.sh", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Shift+LeftArrow" = "session-quit"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+B" = {action = "spawn librewolf", repeat = false}
+"Mod+B" = {action = "spawn firefox", repeat = false}
 "Mod+I" = {action = "spawn foot -T BTOP -e btop", repeat = false }
+"Ctrl+Alt+Delete" = { action = "spawn noctalia msg settings-open", repeat = false }
+"Ctrl+Shift+Escape" = { action = "spawn noctalia msg panel-toggle tordex/processes:panel", repeat = false }
 
+"Alt+Space" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false}
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false}
-"Mod+Shift+Backspace" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
-"Ctrl+Alt+L" = {action = "spawn noctalia msg session lock", repeat = false}
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Ctrl+L" = {action = "spawn noctalia msg session lock", repeat = false}
 "Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Tab" = { action = "window-focus-next", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -222,9 +228,9 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 
 # Window state and layout
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-# "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-# "Mod+M"= { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+BracketLeft" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Alt+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Alt+M"= { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
@@ -247,35 +253,33 @@ follows_mouse = "off" # "off", "sloppy", or "always"; always also refocuses afte
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
 # Workspaces"
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
 "Mod+N" = "workspace-next"
 "Mod+P" = "workspace-previous"
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Shift+N" = "window-move-to-workspace-next"
-"Mod+Shift+P" = "window-move-to-workspace-previous"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+Down" = "window-move-to-workspace-next"
+"Mod+Shift+Up" = "window-move-to-workspace-previous"
 
 # Scratchpad
 "Mod+Shift+Z" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Z" = "scratchpad-toggle"
 "Mod+Ctrl+Z" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "window-focus-next"
-"Mod+Shift+Tab" = "window-focus-previous"
 
 # ==============================================================================
 # Layout
@@ -361,6 +365,7 @@ match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_pinned = true
+default_focused = false
 default_position = { x = 25, y = 25, anchor = "top_right" }
 
 [[window_rule]]
@@ -370,13 +375,35 @@ default_focused = false
 default_pinned = true
 
 [[window_rule]]
+match.app_id = "^dev.noctalia.luciole$"
+default_floating = true
+default_floating_size_px = { width = 1200,  height = 800 }
+
+[[window_rule]]
 match.app_id = "^Thunar$"
 default_floating = true
-default_floating_size_px = { width = 800,  height = 2600 }
+default_floating_size_px = { width = 800,  height = 600 }
+
+[[window_rule]]
+match.app_id = "^thunar$"
+default_floating = true
+default_floating_size_px = { width = 800,  height = 600 }
 
 [[window_rule]]
 match.app_id = "^org.keepassxc.KeePassXC$"
-default_scratchpad = "default"
+# default_scratchpad = "default"
+default_workspace = 4
+default_floating = true
+focus_on_activate = true
+default_position = {  x = 171, y =  150, anchor = "top_left" }
+
+[[window_rule]]
+match.app_id = "^mullvad-vpn$"
+# default_scratchpad = "default"
+default_workspace = 4
+focus_on_activate = true
+default_floating = true
+default_position = { x = 1544, y = 124, anchor = "top_left"}
 
 [[window_rule]]
 match.app_id = "^emacs$"
@@ -389,20 +416,19 @@ default_scrolling_extent = 1.0
 
 [[window_rule]]
 match.app_id = "^foot$"
-default_workspace = 1
 default_scrolling_extent = 0.333
 
 [[window_rule]]
-match.app_id = "^librewolf$"
+match.app_id = "^firefox$"
 default_workspace = 2
 
 [[window_rule]]
-match.app_id = "^librewolf$"
+match.app_id = "^firefox$"
 match.is_alone = true
 default_scrolling_extent = 1.0
 
 [[window_rule]]
-match.app_id = "^librewolf$"
+match.app_id = "^firefox$"
 match.is_alone = false
 default_scrolling_extent = 0.5
 

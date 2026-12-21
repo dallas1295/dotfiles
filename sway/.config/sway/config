@@ -246,3 +246,6 @@ for_window [title = "^BTOP$"] \
   move scratchpad, \
   focus, \
   resize set 1069 736, \
+
+
+include ~/.config/sway/noctalia

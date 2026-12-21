@@ -1,8 +1,4 @@
 ;; -*- lexical-binding: t; -*-
-(set-face-attribute 'default nil :background "#181818" :foreground "#e4e4ef")
-(add-to-list 'default-frame-alist '(background-color . "#181818"))
-(add-to-list 'default-frame-alist '(foreground-color . "#e4e4ef"))
-(setq package-enable-at-startup nil)
 (defvar elpaca-installer-version 0.12)
 (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
 (defvar elpaca-builds-directory (expand-file-name "builds/" elpaca-directory))
@@ -42,6 +38,5 @@
 (add-hook 'after-init-hook #'elpaca-process-queues)
 (elpaca `(,@elpaca-order))
 
-(elpaca elpaca-use-package
-  (elpaca-use-package-mode))
-(setq elpaca-use-package-by-default t)
+
+(setq package-enable-at-startup nil)
