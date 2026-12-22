@@ -470,7 +470,7 @@ default_focused = false
 
 [[window_rule]]
 match.app_id = "^virt-manager$"
-default_workspace = 4
+default_workspace = 1
 
 [[window_rule]]
 match.app_id = "^wechat$"
