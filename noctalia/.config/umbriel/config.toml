@@ -401,7 +401,7 @@ default_position = {  x = 171, y =  150, anchor = "top_left" }
 match.app_id = "^mullvad-vpn$"
 # default_scratchpad = "default"
 default_workspace = 4
-focus_on_activate = true
+# focus_on_activate = true
 default_floating = true
 default_position = { x = 1544, y = 124, anchor = "top_left"}
 
