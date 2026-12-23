@@ -248,4 +248,3 @@ for_window [title = "^BTOP$"] \
   resize set 1069 736, \
 
 
-include ~/.config/sway/noctalia

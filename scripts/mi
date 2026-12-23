@@ -10,7 +10,7 @@ die() {
 
 api_req() {
   local method=$1 path=$2 body=${3:-}
-  local args=( -Ss --fail-with-body -X "$method" "${API_URL}${path}")
+  local args=( -Ss --fail-with-body --max-time 120 -X "$method" "${API_URL}${path}")
 
   if [[ -n $body ]]; then
     args+=(-H 'Content-Type: application/json' -d "$body")
@@ -40,12 +40,16 @@ refresh_list() {
   local provider
   while read -r provider; do
     api_req PUT "/providers/proxies/$provider" >/dev/null
+    api_req GET "/providers/proxies/$provider/healthcheck" >/dev/null
   done < <(api_req GET /providers/proxies | jq -r '.providers | to_entries[] | select(.value.vehicleType == "HTTP") | .key')
 }
 
 list_servers() {
   command -v fzf >/dev/null || die "MISSING DEP: fzf"
   command -v jq  >/dev/null || die "MISSING DEP: jq"
+  local healthy
+  healthy=$(api_req GET /providers/proxies | jq -r '[.providers | to_entries[] | select(.value.vehicleType == "HTTP") | .value.proxies[] | select(.alive == true and ((.history[-1].delay // 0) > 0))] | length')
+  (( healthy > 0 )) || refresh_list
   local selection
   selection=$(
     api_req GET /providers/proxies |
