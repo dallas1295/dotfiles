@@ -1,9 +1,0 @@
-[Unit]
-Description=Poll noctalia mode and sync sway focused border
-
-[Timer]
-OnUnitActiveSec=5
-Persistent=true
-
-[Install]
-WantedBy=timers.target
